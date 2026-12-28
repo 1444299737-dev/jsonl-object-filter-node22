@@ -42,7 +42,10 @@ const inputPath = process.argv[2];
 if (inputPath !== undefined) {
   writeFileSync(1, filterObjects(readFileSync(inputPath)));
 } else {
-  const inputName = readdirSync('/input').find((name) => name.endsWith('.in'));
+  const [inputName] = readdirSync('/input', { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith('.in'))
+    .map((entry) => entry.name)
+    .sort();
   if (inputName === undefined) throw new Error('No .in file in /input');
 
   const result = filterObjects(readFileSync(join('/input', inputName)));
